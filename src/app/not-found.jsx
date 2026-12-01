@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Home, ArrowRight } from "lucide-react";
+export default function NotFound() { return <div className="section-shell flex min-h-[55vh] flex-col items-center justify-center py-16 text-center"><Home size={45} className="text-primary"/><h1 className="mt-5 text-3xl font-bold">This page isn&apos;t here</h1><p className="mt-3 max-w-sm text-sm leading-7 text-muted-foreground">The home or page you&apos;re looking for may have moved. Explore our other listings instead.</p><Link href="/properties" className="btn-primary mt-6">Explore properties<ArrowRight size={17}/></Link></div>; }

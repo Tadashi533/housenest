@@ -1,0 +1,42 @@
+#!/usr/bin/env php
+<?php
+
+use CodeIgniter\Boot;
+use Config\Paths;
+
+if (str_starts_with(PHP_SAPI, 'cgi')) {
+    fwrite(STDERR, "Use the PHP command-line executable (php.exe), not php-cgi.exe.\n");
+    exit(1);
+}
+
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+
+if (version_compare(PHP_VERSION, '8.2', '<')) {
+    fwrite(STDERR, 'PHP 8.2 or newer is required. Current version: ' . PHP_VERSION . "\n");
+    exit(1);
+}
+
+foreach (['intl', 'mbstring', 'mysqli', 'fileinfo'] as $extension) {
+    if (!extension_loaded($extension)) {
+        fwrite(STDERR, "Missing PHP extension: {$extension}. Enable it in the PHP configuration used by CMD.\n");
+        exit(1);
+    }
+}
+
+define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR);
+chdir(FCPATH);
+
+require FCPATH . '../app/Config/Paths.php';
+
+$paths = new Paths();
+
+if (!is_file($paths->systemDirectory . '/Boot.php')) {
+    fwrite(STDERR, "CodeIgniter framework is missing. Run: composer install\n");
+    exit(1);
+}
+
+require $paths->systemDirectory . '/Boot.php';
+
+exit(Boot::bootSpark($paths));

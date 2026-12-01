@@ -1,0 +1,33 @@
+{
+    "name": "housenest/real-estate-api",
+    "description": "HouseNest real estate management API",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-mysqli": "*",
+        "ext-json": "*",
+        "codeigniter4/framework": "^4.7.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@php scripts/prepare.php"
+        ],
+        "post-update-cmd": [
+            "@php scripts/prepare.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
